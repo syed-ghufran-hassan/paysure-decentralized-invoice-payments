@@ -1,72 +1,128 @@
 # PaySure — Decentralized Invoice Payments
 
-PaySure is a decentralized invoice payment application built on the QDay Aevum Testnet. It enables businesses to create invoices and customers to settle payments using blockchain-based transactions.
+**A blockchain-powered invoice creation and payment settlement application built on QDay Aevum Testnet.**
 
-The project combines Solidity smart contracts, Foundry, React, TypeScript, Vite, ethers.js, and MetaMask to provide an on-chain invoice payment experience.
+PaySure is a decentralized invoice payment application that combines Solidity smart contracts with a React frontend to provide blockchain-based invoice management and payment settlement.
+
+The application connects businesses and customers through smart contracts, allowing invoice records and payment settlement activity to be recorded and retrieved from an EVM-compatible blockchain.
+
+The frontend uses MetaMask and ethers.js to interact with deployed contracts, retrieve blockchain events, display invoice information, and provide transaction links to the QDay block explorer.
+
+---
+
+# 1. Project Information
+
+| Property | Details |
+|---|---|
+| Project | PaySure |
+| Description | Decentralized Invoice Payments |
+| Blockchain | QDay Aevum Testnet |
+| Chain ID | 44005 |
+| Chain ID (Hex) | `0xABE5` |
+| Smart Contract Language | Solidity |
+| Smart Contract Framework | Foundry |
+| Frontend Framework | React |
+| Frontend Language | TypeScript |
+| Build Tool | Vite |
+| Blockchain Library | ethers.js v6 |
+| Wallet | MetaMask |
+| Payment Token | tUSD8 |
+| Token Decimals | 6 |
+| Frontend Hosting | GitHub Pages |
+| CI/CD | GitHub Actions |
 
 ## Live Application
 
-**Frontend:**  
+**Frontend:**
+
 https://syed-ghufran-hassan.github.io/paysure-decentralized-invoice-payments/
 
-**GitHub Repository:**  
+**GitHub Repository:**
+
 https://github.com/syed-ghufran-hassan/paysure-decentralized-invoice-payments
 
-**Blockchain Explorer:**  
+**QDay Testnet Explorer:**
+
 https://explorer-test.qday.info/
 
-## Project Overview
+---
 
-PaySure aims to provide a transparent and verifiable invoice payment system.
+# 2. Project Objectives
 
-Instead of relying entirely on centralized invoice records, PaySure records invoice creation and payment settlement transactions on the blockchain.
+The main objectives of PaySure are:
 
-Users can connect their MetaMask wallets, interact with deployed smart contracts, and inspect transaction records through the QDay blockchain explorer.
+1. Provide an on-chain invoice management system.
+2. Allow users to interact with invoice records through a wallet.
+3. Record invoice creation through smart contract events.
+4. Support payment settlement using an ERC-20-compatible payment token.
+5. Retrieve invoice and payment information directly from the blockchain.
+6. Provide transaction transparency through block explorer links.
+7. Deliver an accessible React-based frontend.
+8. Automate frontend deployment using GitHub Actions and GitHub Pages.
 
-## Technology Stack
+---
 
-### Smart Contracts
-- Solidity
-- Foundry
-- Forge
-- Cast
-- EVM-compatible smart contracts
+# 3. Technology Stack
 
-### Frontend
-- React 19
-- TypeScript
-- Vite
-- ethers.js v6
-- React Router
-- Lucide React
-- CSS
+## 3.1 Smart Contract Development
 
-### Blockchain and Wallet
-- QDay Aevum Testnet
-- MetaMask
-- JSON-RPC
-- ERC-20 payment token
-
-### Deployment
-- GitHub
-- GitHub Actions
-- GitHub Pages
-
-## Network Configuration
-
-| Configuration | Value |
+| Technology | Purpose |
 |---|---|
-| Network | QDay Aevum Testnet |
+| Solidity | Smart contract implementation |
+| Foundry | Contract compilation, testing, and deployment |
+| Forge | Build and test execution |
+| Cast | Blockchain interaction and contract inspection |
+| Anvil | Local EVM development and testing |
+| OpenZeppelin | Reusable Solidity standards and components, where used |
+
+## 3.2 Frontend Development
+
+| Technology | Purpose |
+|---|---|
+| React 19 | Frontend application |
+| TypeScript | Type-safe application development |
+| Vite | Development server and production build |
+| ethers.js v6 | Smart contract and blockchain interaction |
+| React Router | Frontend routing |
+| Lucide React | Interface icons |
+| CSS | Application styling |
+
+## 3.3 Infrastructure
+
+| Technology | Purpose |
+|---|---|
+| QDay Aevum Testnet | Smart contract execution |
+| MetaMask | Wallet connectivity and transaction signing |
+| GitHub | Source code repository |
+| GitHub Actions | Automated build and deployment |
+| GitHub Pages | Public frontend hosting |
+
+---
+
+# 4. QDay Aevum Testnet Configuration
+
+The application is configured to interact with QDay Aevum Testnet.
+
+| Parameter | Configuration |
+|---|---|
+| Network Name | QDay Aevum Testnet |
 | Chain ID | 44005 |
-| Chain ID (Hex) | 0xABE5 |
-| RPC URL | https://rpc-test.qday.info |
-| Explorer | https://explorer-test.qday.info |
+| Hex Chain ID | `0xABE5` |
+| RPC Endpoint | `https://rpc-test.qday.info` |
+| Block Explorer | `https://explorer-test.qday.info` |
+| Native Currency | QOR |
 | Payment Token | tUSD8 |
-| Token Decimals | 6 |
+| Payment Token Decimals | 6 |
 
-## Deployed Smart Contracts
+The frontend uses the QDay RPC endpoint through an ethers.js `JsonRpcProvider`.
 
-The following contracts have been deployed to QDay Aevum Testnet.
+MetaMask is used for wallet connectivity and transaction signing.
+
+---
+
+# 5. Deployed Smart Contracts
+
+The following smart contracts have been deployed to QDay Aevum Testnet.
 
 | Contract | Address |
 |---|---|
@@ -75,96 +131,392 @@ The following contracts have been deployed to QDay Aevum Testnet.
 | PaymentSettlement | `0xE78A3D21f3c4D1357d7b40689866dBe92D434560` |
 | Payment Token (tUSD8) | `0x456569838f1d43009A91ebA4263147Afd7233483` |
 
-All addresses above refer to testnet deployments.
+These are testnet addresses, not mainnet deployments.
 
-## Application Features
+## Contract Deployment Block
 
-### 1. Wallet Connectivity
-- Connect MetaMask.
-- Detect the connected wallet account.
-- Detect network changes.
-- Switch wallet accounts.
-- Read wallet balances.
-
-### 2. Invoice Management
-- Retrieve invoices recorded on the blockchain.
-- Display invoice identifiers.
-- Display payee addresses.
-- Display invoice amounts.
-- Display due dates.
-- Display invoice statuses.
-- Link invoice transactions to the QDay explorer.
-
-### 3. Payment Settlement
-- Interact with the deployed payment settlement contract.
-- Use the configured ERC-20 payment token.
-- Record successful payment settlement events.
-- Retrieve payment information from blockchain events.
-
-### 4. Blockchain Activity
-- Retrieve invoice creation events.
-- Retrieve payment settlement events.
-- Display transaction hashes.
-- Display block-related activity information.
-
-### 5. Dashboard
-- Display wallet-related information.
-- Display token balances.
-- Provide navigation between application sections.
-
-## Frontend Architecture
-
-The frontend is located in the `frontend/` directory.
+The deployment records identified the following deployment block for InvoiceRegistry and PaymentSettlement:
 
 ```text
-paysure-decentralized-invoice-payments/
-│
-├── .github/
-│   └── workflows/
-│       └── deploy.yml
-│
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── contracts/
-│   │   │   └── addresses.ts
-│   │   │
-│   │   ├── App.tsx
-│   │   ├── index.css
-│   │   └── main.tsx
-│   │
-│   ├── package.json
-│   ├── package-lock.json
-│   ├── tsconfig.json
-│   └── vite.config.ts
-│
-├── src/
-│   └── Solidity smart contracts
-│
-├── script/
-│   └── Deployment scripts
-│
-├── test/
-│   └── Smart contract tests
-│
-├── foundry.toml
-├── README.md
-└── BUILD_LOG.md
+Block (Decimal): 4560781
+Block (Hex):     0x45978d
 ```
 
-*The exact Solidity directory and file names may vary depending on the current repository structure.*
+The deployment block is used as the starting point for frontend historical event retrieval.
 
-## Installation and Local Development
+---
 
-### Prerequisites
+# 6. Smart Contract Integration
 
-- Node.js 22
-- npm
-- MetaMask
-- Git
-- Foundry (for smart contract development)
+The frontend interacts with the deployed contracts through ethers.js.
 
-### Clone the Repository
+## 6.1 InvoiceRegistry
+
+Contract:
+
+```text
+0x2D9cfc8265867Ce4edCa8a7fdAF6a271e4D5b621
+```
+
+The frontend uses the following invoice event signature:
+
+```solidity
+event InvoiceCreated(
+    uint256 indexed invoiceId,
+    bytes32 indexed businessId,
+    address indexed payee,
+    uint256 amount,
+    uint64 dueAt,
+    bytes32 memoHash
+);
+```
+
+The frontend also reads individual invoice records using:
+
+```solidity
+function getInvoice(uint256 invoiceId)
+    view
+    returns (
+        tuple(
+            uint256 id,
+            bytes32 businessId,
+            address payee,
+            uint256 amount,
+            uint64 dueAt,
+            bytes32 memoHash,
+            uint64 createdAt,
+            uint8 status,
+            address payer,
+            uint64 paidAt
+        )
+    );
+```
+
+The returned information is used to populate the invoice listing interface.
+
+## 6.2 PaymentSettlement
+
+Contract:
+
+```text
+0xE78A3D21f3c4D1357d7b40689866dBe92D434560
+```
+
+The frontend listens for:
+
+```solidity
+event PaymentSettled(
+    uint256 indexed invoiceId,
+    address indexed payer,
+    address indexed payee,
+    address token,
+    uint256 amount
+);
+```
+
+Payment information is retrieved from blockchain event logs.
+
+The frontend displays the invoice ID, payer, payee, token, amount, transaction hash, and block number.
+
+## 6.3 Payment Token
+
+Token address:
+
+```text
+0x456569838f1d43009A91ebA4263147Afd7233483
+```
+
+Token symbol:
+
+```text
+tUSD8
+```
+
+Decimals:
+
+```text
+6
+```
+
+The frontend uses ethers.js formatting utilities to convert token amounts into human-readable values.
+
+Example:
+
+```tsx
+formatUnits(
+  invoice.amount,
+  QDAY_TESTNET.paymentToken.decimals
+)
+```
+
+---
+
+# 7. Frontend Architecture
+
+The frontend is located in:
+
+```text
+frontend/
+```
+
+Important files include:
+
+```text
+frontend/
+├── public/
+├── src/
+│   ├── contracts/
+│   │   └── addresses.ts
+│   ├── App.tsx
+│   ├── index.css
+│   └── main.tsx
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+└── vite.config.ts
+```
+
+The root project also contains the Solidity contracts, deployment scripts, tests, Foundry configuration, and GitHub Actions workflow.
+
+The exact contract source filenames and additional frontend components should be confirmed against the repository.
+
+## 7.1 Contract Address Configuration
+
+The frontend centralizes its network and contract configuration in:
+
+```text
+frontend/src/contracts/addresses.ts
+```
+
+The configuration contains:
+
+- QDay network information.
+- Chain ID.
+- RPC endpoint.
+- Explorer URL.
+- PayeeRegistry address.
+- InvoiceRegistry address.
+- PaymentSettlement address.
+- Payment token address.
+- Payment token decimals.
+
+This allows the frontend to use a consistent contract configuration.
+
+## 7.2 Wallet Integration
+
+MetaMask is used to connect the frontend to the user's wallet.
+
+Implemented wallet functionality includes:
+
+- Requesting wallet access.
+- Reading connected accounts.
+- Displaying the wallet address.
+- Detecting account changes.
+- Detecting chain changes.
+- Updating wallet information.
+- Refreshing wallet balances.
+- Displaying connection and error messages.
+
+The frontend uses the browser's `window.ethereum` provider for wallet interactions.
+
+## 7.3 Invoice Listing
+
+The All Invoices page retrieves invoice records from the QDay blockchain.
+
+Displayed information includes:
+
+| Field | Description |
+|---|---|
+| Invoice | Invoice identifier |
+| Payee | Payee wallet address |
+| Amount | Invoice amount in tUSD8 |
+| Due Date | Invoice due date |
+| Status | Invoice status |
+| Transaction | Link to the transaction in the QDay explorer |
+
+The page also provides a refresh function and displays the last successful update time.
+
+## 7.4 Payment Listing
+
+The Payments page is designed to display payment settlement events.
+
+Information includes:
+
+- Invoice ID.
+- Payer address.
+- Payee address.
+- Payment token.
+- Payment amount.
+- Transaction hash.
+- Block number.
+
+## 7.5 Activity History
+
+The Activity page combines invoice creation and payment settlement events.
+
+The intended activity records include:
+
+- Invoice creation.
+- Payment settlement.
+- Transaction references.
+- Block timestamps.
+- Amount information.
+
+## 7.6 Dashboard
+
+The dashboard provides the main application navigation and wallet-related information.
+
+The frontend contains sections for:
+
+- Dashboard.
+- Invoices.
+- Payments.
+- Activity.
+
+---
+
+# 8. Blockchain Event Retrieval
+
+One of the important implementation challenges was retrieving historical events from QDay Aevum Testnet.
+
+The frontend uses ethers.js:
+
+```tsx
+const provider = new JsonRpcProvider(
+  QDAY_TESTNET.rpcUrl
+);
+```
+
+It then creates contract instances:
+
+```tsx
+const invoiceContract = new Contract(
+  QDAY_TESTNET.contracts.invoiceRegistry,
+  INVOICE_ABI,
+  provider
+);
+
+const settlementContract = new Contract(
+  QDAY_TESTNET.contracts.paymentSettlement,
+  SETTLEMENT_ABI,
+  provider
+);
+```
+
+The frontend retrieves the latest block:
+
+```tsx
+const latestBlock = await provider.getBlockNumber();
+```
+
+It queries events using:
+
+```tsx
+contract.queryFilter(
+  filter,
+  startBlock,
+  endBlock
+);
+```
+
+## 8.1 Deployment-Block Optimization
+
+The first implementation started scanning from block zero.
+
+This caused unnecessary historical RPC requests.
+
+The deployment block was identified as:
+
+```text
+4560781
+```
+
+The starting block was changed to:
+
+```tsx
+let startBlock = 4560781;
+```
+
+## 8.2 RPC Block-Range Limitation
+
+QDay RPC returned:
+
+```text
+Error: server returned an error response:
+error code -32000:
+block range too large, max range: 1000
+```
+
+The frontend was updated to use:
+
+```tsx
+let chunkSize = 1000;
+```
+
+The event retrieval function also retains adaptive chunk reduction if an RPC request fails.
+
+This allows the frontend to retrieve events in smaller batches.
+
+## 8.3 Event Retrieval
+
+Invoice and payment events are retrieved concurrently:
+
+```tsx
+const [invoiceLogs, paymentLogs] = await Promise.all([
+  readEvents(invoiceContract, "InvoiceCreated"),
+  readEvents(settlementContract, "PaymentSettled"),
+]);
+```
+
+Invoice state is then read using `getInvoice()`.
+
+The frontend formats token amounts and builds invoice and payment records.
+
+---
+
+# 9. Verified On-Chain Invoice
+
+The frontend successfully retrieved and displayed an invoice from QDay Aevum Testnet.
+
+| Field | Retrieved Value |
+|---|---|
+| Invoice ID | `1` |
+| Payee | `0x4699...dc1a` |
+| Amount | `125.0 tUSD8` |
+| Due Date | No due date |
+| Status | Pending |
+| Transaction Hash | `0x6034076faa1d578e4ce1d865e7546be93947247db6ba428a81dea98b96a98d96` |
+
+The invoice was displayed in the All Invoices page.
+
+The interface also displayed:
+
+```text
+Last updated: 9:08:31 AM
+```
+
+This confirms that the frontend successfully:
+
+1. Connected to the QDay RPC.
+2. Retrieved the InvoiceCreated event.
+3. Read invoice state through `getInvoice(1)`.
+4. Formatted the invoice amount.
+5. Rendered the invoice in the React interface.
+6. Displayed a transaction explorer link.
+
+---
+
+# 10. Installation and Local Development
+
+## Prerequisites
+
+- Git.
+- Node.js 22.
+- npm.
+- MetaMask.
+- Foundry for smart contract development.
+
+## Clone the Repository
 
 ```bash
 git clone https://github.com/syed-ghufran-hassan/paysure-decentralized-invoice-payments.git
@@ -172,7 +524,7 @@ git clone https://github.com/syed-ghufran-hassan/paysure-decentralized-invoice-p
 cd paysure-decentralized-invoice-payments
 ```
 
-### Install Frontend Dependencies
+## Install Frontend Dependencies
 
 ```bash
 cd frontend
@@ -180,97 +532,125 @@ cd frontend
 npm install
 ```
 
-### Start Development Server
+## Start the Frontend
 
 ```bash
 npm run dev
 ```
 
-The Vite development server will provide a local URL, usually:
+Vite normally starts the local application at:
 
 ```text
 http://localhost:5173/
 ```
 
-### Build for Production
+## Build the Frontend
 
 ```bash
 npm run build
 ```
 
-The production build is generated in:
+The production output is generated in:
 
 ```text
 frontend/dist/
 ```
 
-## Smart Contract Development
-
-The smart contracts use Foundry.
-
-Install dependencies:
+## Preview the Production Build
 
 ```bash
-forge install
+npm run preview
 ```
 
-Compile contracts:
+---
+
+# 11. Smart Contract Development Commands
+
+The project uses Foundry.
+
+## Compile Contracts
 
 ```bash
 forge build
 ```
 
-Run tests:
+## Run Tests
+
+```bash
+forge test
+```
+
+For verbose test output:
 
 ```bash
 forge test -vv
 ```
 
-Inspect a deployed contract:
+For detailed traces:
 
 ```bash
-cast code CONTRACT_ADDRESS \
+forge test -vvvv
+```
+
+## Inspect Contract Bytecode
+
+```bash
+cast code \
+  0x2D9cfc8265867Ce4edCa8a7fdAF6a271e4D5b621 \
   --rpc-url https://rpc-test.qday.info
 ```
 
-Read blockchain information:
+## Check the Current Block
 
 ```bash
 cast block-number \
   --rpc-url https://rpc-test.qday.info
 ```
 
-## GitHub Pages Deployment
+## Query Contract State
 
-The frontend is deployed using GitHub Actions.
-
-Workflow location:
-
-```text
-.github/workflows/deploy.yml
+```bash
+cast call \
+  0x2D9cfc8265867Ce4edCa8a7fdAF6a271e4D5b621 \
+  "getInvoice(uint256)" 1 \
+  --rpc-url https://rpc-test.qday.info
 ```
 
-The workflow performs the following operations:
+## Query Historical Logs
 
-1. Checks out the GitHub repository.
-2. Configures Node.js.
-3. Configures GitHub Pages.
-4. Installs frontend dependencies.
-5. Builds the React application.
-6. Uploads the production build artifact.
-7. Deploys the artifact to GitHub Pages.
+```bash
+cast logs \
+  --rpc-url https://rpc-test.qday.info \
+  --address 0x2D9cfc8265867Ce4edCa8a7fdAF6a271e4D5b621 \
+  --from-block 4560781 \
+  --to-block 4561780
+```
 
-### Deployment Trigger
+QDay RPC supports a maximum range of 1,000 blocks per log query.
 
-The deployment workflow runs automatically when changes are pushed to the `main` branch.
+---
 
-It can also be triggered manually using `workflow_dispatch`.
+# 12. GitHub Pages Deployment
 
-### Vite Configuration
+The frontend is hosted through GitHub Pages.
 
-GitHub Pages requires the correct repository base path.
+Repository:
 
-Current production configuration:
+https://github.com/syed-ghufran-hassan/paysure-decentralized-invoice-payments
+
+Published frontend:
+
+https://syed-ghufran-hassan.github.io/paysure-decentralized-invoice-payments/
+
+## 12.1 Vite Configuration
+
+File:
+
+```text
+frontend/vite.config.ts
+```
+
+Configuration:
 
 ```ts
 import react from '@vitejs/plugin-react'
@@ -282,77 +662,119 @@ export default defineConfig({
 })
 ```
 
-### Deployment URL
+The fixed base path is required because this is a GitHub Pages project site.
 
-https://syed-ghufran-hassan.github.io/paysure-decentralized-invoice-payments/
+No environment variables are used for the Vite base configuration.
 
-## Verified On-Chain Invoice
+## 12.2 GitHub Actions Workflow
 
-The frontend successfully retrieved an invoice from the QDay blockchain.
+File:
 
-| Field | Value |
-|---|---|
-| Invoice ID | 1 |
-| Payee | `0x4699...dc1a` |
-| Amount | 125.0 tUSD8 |
-| Due Date | No due date |
-| Status | Pending |
-| Transaction Hash | `0x6034076faa1d578e4ce1d865e7546be93947247db6ba428a81dea98b96a98d96` |
+```text
+.github/workflows/deploy.yml
+```
 
-This confirms that the frontend can retrieve invoice creation events and read invoice state from the deployed InvoiceRegistry contract.
+The workflow:
 
-## Blockchain Data Retrieval
+1. Checks out the repository.
+2. Sets up Node.js 22.
+3. Configures GitHub Pages.
+4. Installs dependencies.
+5. Builds the frontend.
+6. Uploads the `frontend/dist` directory.
+7. Deploys the artifact to GitHub Pages.
 
-The frontend uses ethers.js with a JSON-RPC provider to retrieve blockchain information.
+## 12.3 Deployment Workflow
 
-The invoice and payment history is obtained through contract events.
+The workflow uses:
 
-The application starts scanning from the contract deployment block rather than block zero to avoid unnecessary historical requests.
+- `actions/checkout@v4`
+- `actions/setup-node@v4`
+- `actions/configure-pages@v5`
+- `actions/upload-pages-artifact@v3`
+- `actions/deploy-pages@v4`
 
-The QDay RPC enforces a maximum log-query range of 1,000 blocks per request. Therefore, the frontend retrieves events in manageable batches.
+The workflow is triggered by pushes to `main` and manual dispatch.
 
-## Security Considerations
+## 12.4 Automatic Deployment
 
-- Never expose private keys or seed phrases in frontend code.
-- Never commit `.env` files containing secrets.
-- Wallet signing should be performed through MetaMask.
-- Contract addresses and public RPC endpoints are not private credentials.
-- The application currently operates on a testnet and should not be considered production-ready.
-- Smart contracts should undergo appropriate security reviews before mainnet deployment.
+To publish future frontend changes:
 
-## Current Project Status
+```bash
+git add .
 
-| Component | Status |
-|---|---|
-| Solidity contracts | Deployed |
-| QDay Aevum integration | Completed |
-| Contract address configuration | Completed |
-| React frontend | Implemented |
-| MetaMask integration | Implemented |
-| Invoice blockchain retrieval | Verified |
-| Invoice listing interface | Verified |
-| GitHub Actions workflow | Deployed successfully |
-| GitHub Pages hosting | Live |
-| Payment history | Implemented; further verification needed |
-| Activity history | Implemented; further verification needed |
-| Full end-to-end payment testing | Further verification needed |
+git commit -m "Update PaySure frontend"
 
-## Future Improvements
+git push origin main
+```
 
-- Complete end-to-end invoice payment testing.
-- Verify payment history and activity history against on-chain transactions.
-- Improve invoice filtering and searching.
-- Add pagination for large invoice histories.
-- Improve transaction status notifications.
-- Add more comprehensive smart contract tests.
-- Perform a smart contract security audit.
-- Prepare for production deployment after testnet validation.
-
-## License
-
-Add the project's selected license here.
+GitHub Actions automatically builds and deploys the updated frontend.
 
 ---
 
-**PaySure — Decentralized Invoice Payments**  
-Built with Solidity, Foundry, React, ethers.js, and QDay Aevum Testnet.
+# 13. Security Considerations
+
+- Never commit private keys or wallet seed phrases.
+- Never expose deployment credentials in frontend source code.
+- Use MetaMask for wallet transaction signing.
+- Treat contract addresses and public RPC endpoints as public information.
+- Validate transaction parameters in smart contracts.
+- Review authorization and access-control mechanisms.
+- Test token approval and payment settlement behavior.
+- Perform a security audit before any production deployment.
+
+The current application is deployed on a testnet and is not a production financial service.
+
+---
+
+# 14. Current Project Status
+
+| Component | Status |
+|---|---|
+| Solidity contracts | Deployed to QDay testnet |
+| Foundry deployment | Completed |
+| QDay network configuration | Completed |
+| Contract address configuration | Completed |
+| React frontend | Implemented |
+| MetaMask connectivity | Implemented |
+| Wallet account detection | Implemented |
+| Invoice event retrieval | Verified |
+| Invoice state retrieval | Verified |
+| Invoice listing page | Verified |
+| Payment event retrieval code | Implemented |
+| Payments page | Implemented; further verification needed |
+| Activity page | Implemented; further verification needed |
+| GitHub Actions | Successful |
+| GitHub Pages | Successfully deployed |
+| Live frontend | Available |
+
+---
+
+# 15. Future Development
+
+Potential future improvements include:
+
+- Complete end-to-end invoice creation and payment testing.
+- Verify the payment settlement event against actual transactions.
+- Improve payment history retrieval.
+- Verify invoice status transitions.
+- Add invoice search and filtering.
+- Add pagination for historical records.
+- Optimize block timestamp retrieval.
+- Improve error handling and transaction notifications.
+- Expand Foundry unit and integration tests.
+- Add invariant and fuzz testing.
+- Perform a comprehensive smart contract security review.
+- Prepare a production deployment after testnet validation.
+
+---
+
+# License
+
+Specify the project's selected open-source license here.
+
+---
+
+**PaySure — Decentralized Invoice Payments**
+
+Built with Solidity, Foundry, React, TypeScript, ethers.js, and QDay Aevum Testnet.
