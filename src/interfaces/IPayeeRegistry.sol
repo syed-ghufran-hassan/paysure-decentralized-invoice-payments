@@ -2,7 +2,5 @@
 pragma solidity ^0.8.26;
 
 interface IPayeeRegistry {
-    function payeeOf(
-        bytes32 businessId
-    ) external view returns (address);
+    function payeeOf(bytes32 businessId) external view returns (address);
 }

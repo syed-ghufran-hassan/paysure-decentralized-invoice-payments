@@ -26,9 +26,7 @@ contract InvoiceRegistry is IInvoiceRegistry {
     error InvoiceNotFound();
     error InvoiceNotPending();
 
-    event SettlementContractConfigured(
-        address indexed settlementContract
-    );
+    event SettlementContractConfigured(address indexed settlementContract);
 
     event InvoiceCreated(
         uint256 indexed invoiceId,
@@ -39,11 +37,7 @@ contract InvoiceRegistry is IInvoiceRegistry {
         bytes32 memoHash
     );
 
-    event InvoiceMarkedPaid(
-        uint256 indexed invoiceId,
-        address indexed payer,
-        uint64 paidAt
-    );
+    event InvoiceMarkedPaid(uint256 indexed invoiceId, address indexed payer, uint64 paidAt);
 
     constructor(address payeeRegistryAddress) {
         if (payeeRegistryAddress == address(0)) {
@@ -55,9 +49,7 @@ contract InvoiceRegistry is IInvoiceRegistry {
     }
 
     /// @dev One-time wiring step after PaymentSettlement is deployed.
-    function setSettlementContract(
-        address settlementAddress
-    ) external {
+    function setSettlementContract(address settlementAddress) external {
         if (msg.sender != admin) revert NotAdmin();
 
         if (settlementContract != address(0)) {
@@ -77,12 +69,10 @@ contract InvoiceRegistry is IInvoiceRegistry {
     /// Only the wallet currently registered for the business may do so.
     /// @param dueAt Unix timestamp; use 0 for no due date.
     /// @param memoHash Hash of an off-chain memo/description.
-    function createInvoice(
-        bytes32 businessId,
-        uint256 amount,
-        uint64 dueAt,
-        bytes32 memoHash
-    ) external returns (uint256 invoiceId) {
+    function createInvoice(bytes32 businessId, uint256 amount, uint64 dueAt, bytes32 memoHash)
+        external
+        returns (uint256 invoiceId)
+    {
         if (businessId == bytes32(0)) {
             revert InvalidBusinessId();
         }
@@ -91,10 +81,7 @@ contract InvoiceRegistry is IInvoiceRegistry {
 
         address registeredPayee = payeeRegistry.payeeOf(businessId);
 
-        if (
-            registeredPayee == address(0) ||
-            registeredPayee != msg.sender
-        ) {
+        if (registeredPayee == address(0) || registeredPayee != msg.sender) {
             revert NotRegisteredPayee();
         }
 
@@ -113,25 +100,12 @@ contract InvoiceRegistry is IInvoiceRegistry {
             paidAt: 0
         });
 
-        emit InvoiceCreated(
-            invoiceId,
-            businessId,
-            registeredPayee,
-            amount,
-            dueAt,
-            memoHash
-        );
+        emit InvoiceCreated(invoiceId, businessId, registeredPayee, amount, dueAt, memoHash);
     }
 
     /// @notice Called atomically by PaymentSettlement after validating the payment.
-    function markPaid(
-        uint256 invoiceId,
-        address payer
-    ) external {
-        if (
-            msg.sender != settlementContract ||
-            settlementContract == address(0)
-        ) {
+    function markPaid(uint256 invoiceId, address payer) external {
+        if (msg.sender != settlementContract || settlementContract == address(0)) {
             revert NotSettlementContract();
         }
 
@@ -151,16 +125,10 @@ contract InvoiceRegistry is IInvoiceRegistry {
         invoice.payer = payer;
         invoice.paidAt = uint64(block.timestamp);
 
-        emit InvoiceMarkedPaid(
-            invoiceId,
-            payer,
-            invoice.paidAt
-        );
+        emit InvoiceMarkedPaid(invoiceId, payer, invoice.paidAt);
     }
 
-    function getInvoice(
-        uint256 invoiceId
-    ) external view returns (Invoice memory) {
+    function getInvoice(uint256 invoiceId) external view returns (Invoice memory) {
         if (_invoices[invoiceId].status == Status.None) {
             revert InvoiceNotFound();
         }

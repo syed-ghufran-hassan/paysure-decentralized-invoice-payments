@@ -21,12 +21,7 @@ interface IInvoiceRegistry {
         uint64 paidAt;
     }
 
-    function getInvoice(
-        uint256 invoiceId
-    ) external view returns (Invoice memory);
+    function getInvoice(uint256 invoiceId) external view returns (Invoice memory);
 
-    function markPaid(
-        uint256 invoiceId,
-        address payer
-    ) external;
+    function markPaid(uint256 invoiceId, address payer) external;
 }

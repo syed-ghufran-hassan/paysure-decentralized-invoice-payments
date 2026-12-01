@@ -19,21 +19,11 @@ contract PaymentSettlement is ReentrancyGuard {
     error PayeeCannotPayOwnInvoice();
 
     event PaymentSettled(
-        uint256 indexed invoiceId,
-        address indexed payer,
-        address indexed payee,
-        address token,
-        uint256 amount
+        uint256 indexed invoiceId, address indexed payer, address indexed payee, address token, uint256 amount
     );
 
-    constructor(
-        address tokenAddress,
-        address invoiceRegistryAddress
-    ) {
-        if (
-            tokenAddress == address(0) ||
-            invoiceRegistryAddress == address(0)
-        ) {
+    constructor(address tokenAddress, address invoiceRegistryAddress) {
+        if (tokenAddress == address(0) || invoiceRegistryAddress == address(0)) {
             revert ZeroAddress();
         }
 
@@ -43,12 +33,9 @@ contract PaymentSettlement is ReentrancyGuard {
 
     /// @notice Caller must first approve this contract to spend the invoice amount.
     function payInvoice(uint256 invoiceId) external nonReentrant {
-        IInvoiceRegistry.Invoice memory invoice =
-            invoiceRegistry.getInvoice(invoiceId);
+        IInvoiceRegistry.Invoice memory invoice = invoiceRegistry.getInvoice(invoiceId);
 
-        if (
-            invoice.status != IInvoiceRegistry.Status.Pending
-        ) {
+        if (invoice.status != IInvoiceRegistry.Status.Pending) {
             revert InvoiceNotPending();
         }
 
@@ -60,18 +47,8 @@ contract PaymentSettlement is ReentrancyGuard {
         // If the token transfer fails, this state change also reverts.
         invoiceRegistry.markPaid(invoiceId, msg.sender);
 
-        paymentToken.safeTransferFrom(
-            msg.sender,
-            invoice.payee,
-            invoice.amount
-        );
+        paymentToken.safeTransferFrom(msg.sender, invoice.payee, invoice.amount);
 
-        emit PaymentSettled(
-            invoiceId,
-            msg.sender,
-            invoice.payee,
-            address(paymentToken),
-            invoice.amount
-        );
+        emit PaymentSettled(invoiceId, msg.sender, invoice.payee, address(paymentToken), invoice.amount);
     }
 }

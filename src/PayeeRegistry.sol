@@ -21,45 +21,23 @@ contract PayeeRegistry is IPayeeRegistry {
     error NotPayee();
     error NotRegistered();
 
-    event PayeeRegistered(
-        bytes32 indexed businessId,
-        address indexed wallet,
-        bytes32 displayNameHash
-    );
+    event PayeeRegistered(bytes32 indexed businessId, address indexed wallet, bytes32 displayNameHash);
 
-    event PayeeWalletUpdated(
-        bytes32 indexed businessId,
-        address indexed oldWallet,
-        address indexed newWallet
-    );
+    event PayeeWalletUpdated(bytes32 indexed businessId, address indexed oldWallet, address indexed newWallet);
 
-    function registerPayee(
-        bytes32 businessId,
-        bytes32 displayNameHash
-    ) external {
+    function registerPayee(bytes32 businessId, bytes32 displayNameHash) external {
         if (businessId == bytes32(0)) revert InvalidBusinessId();
         if (msg.sender == address(0)) revert InvalidWallet();
         if (_payees[businessId].registered) revert AlreadyRegistered();
 
-        _payees[businessId] = Payee({
-            wallet: msg.sender,
-            displayNameHash: displayNameHash,
-            registered: true
-        });
+        _payees[businessId] = Payee({wallet: msg.sender, displayNameHash: displayNameHash, registered: true});
 
-        emit PayeeRegistered(
-            businessId,
-            msg.sender,
-            displayNameHash
-        );
+        emit PayeeRegistered(businessId, msg.sender, displayNameHash);
     }
 
     /// @notice The currently registered payee can rotate its receiving wallet.
     /// Existing invoices retain the payee address captured when they were created.
-    function updatePayeeWallet(
-        bytes32 businessId,
-        address newWallet
-    ) external {
+    function updatePayeeWallet(bytes32 businessId, address newWallet) external {
         Payee storage payee = _payees[businessId];
 
         if (!payee.registered) revert NotRegistered();
@@ -69,22 +47,14 @@ contract PayeeRegistry is IPayeeRegistry {
         address oldWallet = payee.wallet;
         payee.wallet = newWallet;
 
-        emit PayeeWalletUpdated(
-            businessId,
-            oldWallet,
-            newWallet
-        );
+        emit PayeeWalletUpdated(businessId, oldWallet, newWallet);
     }
 
-    function payeeOf(
-        bytes32 businessId
-    ) external view returns (address) {
+    function payeeOf(bytes32 businessId) external view returns (address) {
         return _payees[businessId].wallet;
     }
 
-    function getPayee(
-        bytes32 businessId
-    ) external view returns (Payee memory) {
+    function getPayee(bytes32 businessId) external view returns (Payee memory) {
         return _payees[businessId];
     }
 }

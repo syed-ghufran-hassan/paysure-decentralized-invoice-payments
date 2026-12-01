@@ -45,19 +45,13 @@ contract PaySureTest is Test {
 
         invoices = new InvoiceRegistry(address(payees));
 
-        settlement = new PaymentSettlement(
-            address(token),
-            address(invoices)
-        );
+        settlement = new PaymentSettlement(address(token), address(invoices));
 
         invoices.setSettlementContract(address(settlement));
 
         // Register merchant.
         vm.prank(merchant);
-        payees.registerPayee(
-            businessId,
-            keccak256("Acme Studio")
-        );
+        payees.registerPayee(businessId, keccak256("Acme Studio"));
 
         // Give customer 1,000 tUSD8.
         token.mint(customer, 1_000 * 1e6);
@@ -67,12 +61,7 @@ contract PaySureTest is Test {
     function _createInvoice() internal returns (uint256 id) {
         vm.prank(merchant);
 
-        id = invoices.createInvoice(
-            businessId,
-            INVOICE_AMOUNT,
-            0,
-            memoHash
-        );
+        id = invoices.createInvoice(businessId, INVOICE_AMOUNT, 0, memoHash);
     }
 
     // -------------------------------------------------------
@@ -82,17 +71,13 @@ contract PaySureTest is Test {
     function testMerchantCanCreateInvoice() public {
         uint256 id = _createInvoice();
 
-        InvoiceRegistry.Invoice memory invoice =
-            invoices.getInvoice(id);
+        InvoiceRegistry.Invoice memory invoice = invoices.getInvoice(id);
 
         assertEq(id, 1);
         assertEq(invoice.payee, merchant);
         assertEq(invoice.amount, INVOICE_AMOUNT);
 
-        assertEq(
-            uint256(invoice.status),
-            uint256(IInvoiceRegistry.Status.Pending)
-        );
+        assertEq(uint256(invoice.status), uint256(IInvoiceRegistry.Status.Pending));
 
         assertEq(invoice.payer, address(0));
     }
@@ -100,44 +85,25 @@ contract PaySureTest is Test {
     function testUnregisteredWalletCannotCreateInvoice() public {
         vm.prank(stranger);
 
-        vm.expectRevert(
-            InvoiceRegistry.NotRegisteredPayee.selector
-        );
+        vm.expectRevert(InvoiceRegistry.NotRegisteredPayee.selector);
 
-        invoices.createInvoice(
-            businessId,
-            INVOICE_AMOUNT,
-            0,
-            memoHash
-        );
+        invoices.createInvoice(businessId, INVOICE_AMOUNT, 0, memoHash);
     }
 
     function testCannotCreateZeroValueInvoice() public {
         vm.prank(merchant);
 
-        vm.expectRevert(
-            InvoiceRegistry.ZeroAmount.selector
-        );
+        vm.expectRevert(InvoiceRegistry.ZeroAmount.selector);
 
-        invoices.createInvoice(
-            businessId,
-            0,
-            0,
-            memoHash
-        );
+        invoices.createInvoice(businessId, 0, 0, memoHash);
     }
 
     function testCannotRegisterSameBusinessTwice() public {
         vm.prank(stranger);
 
-        vm.expectRevert(
-            PayeeRegistry.AlreadyRegistered.selector
-        );
+        vm.expectRevert(PayeeRegistry.AlreadyRegistered.selector);
 
-        payees.registerPayee(
-            businessId,
-            keccak256("Fake Acme")
-        );
+        payees.registerPayee(businessId, keccak256("Fake Acme"));
     }
 
     // -------------------------------------------------------
@@ -150,37 +116,24 @@ contract PaySureTest is Test {
         vm.startPrank(customer);
 
         // Customer approves settlement contract.
-        token.approve(
-            address(settlement),
-            INVOICE_AMOUNT
-        );
+        token.approve(address(settlement), INVOICE_AMOUNT);
 
         // Customer pays invoice.
         settlement.payInvoice(id);
 
         vm.stopPrank();
 
-        InvoiceRegistry.Invoice memory invoice =
-            invoices.getInvoice(id);
+        InvoiceRegistry.Invoice memory invoice = invoices.getInvoice(id);
 
-        assertEq(
-            uint256(invoice.status),
-            uint256(IInvoiceRegistry.Status.Paid)
-        );
+        assertEq(uint256(invoice.status), uint256(IInvoiceRegistry.Status.Paid));
 
         assertEq(invoice.payer, customer);
 
         // Merchant receives 125 tUSD8.
-        assertEq(
-            token.balanceOf(merchant),
-            INVOICE_AMOUNT
-        );
+        assertEq(token.balanceOf(merchant), INVOICE_AMOUNT);
 
         // Customer has 875 tUSD8 remaining.
-        assertEq(
-            token.balanceOf(customer),
-            875 * 1e6
-        );
+        assertEq(token.balanceOf(customer), 875 * 1e6);
     }
 
     function testCannotPayInvoiceTwice() public {
@@ -188,25 +141,18 @@ contract PaySureTest is Test {
 
         vm.startPrank(customer);
 
-        token.approve(
-            address(settlement),
-            type(uint256).max
-        );
+        token.approve(address(settlement), type(uint256).max);
 
         settlement.payInvoice(id);
 
-        vm.expectRevert(
-            InvoiceRegistry.InvoiceNotPending.selector
-        );
+        vm.expectRevert(InvoiceRegistry.InvoiceNotPending.selector);
 
         settlement.payInvoice(id);
 
         vm.stopPrank();
     }
 
-    function test_RevertWhen_TokenTransferFails_RollsBackInvoiceStatus()
-        public
-    {
+    function test_RevertWhen_TokenTransferFails_RollsBackInvoiceStatus() public {
         uint256 id = _createInvoice();
 
         // Customer has not approved the settlement contract.
@@ -217,13 +163,9 @@ contract PaySureTest is Test {
         settlement.payInvoice(id);
 
         // Invoice must remain pending.
-        InvoiceRegistry.Invoice memory invoice =
-            invoices.getInvoice(id);
+        InvoiceRegistry.Invoice memory invoice = invoices.getInvoice(id);
 
-        assertEq(
-            uint256(invoice.status),
-            uint256(IInvoiceRegistry.Status.Pending)
-        );
+        assertEq(uint256(invoice.status), uint256(IInvoiceRegistry.Status.Pending));
 
         assertEq(invoice.payer, address(0));
     }
@@ -233,9 +175,7 @@ contract PaySureTest is Test {
 
         vm.prank(merchant);
 
-        vm.expectRevert(
-            PaymentSettlement.PayeeCannotPayOwnInvoice.selector
-        );
+        vm.expectRevert(PaymentSettlement.PayeeCannotPayOwnInvoice.selector);
 
         settlement.payInvoice(id);
     }
@@ -243,9 +183,7 @@ contract PaySureTest is Test {
     function testUnknownInvoiceCannotBePaid() public {
         vm.prank(customer);
 
-        vm.expectRevert(
-            InvoiceRegistry.InvoiceNotFound.selector
-        );
+        vm.expectRevert(InvoiceRegistry.InvoiceNotFound.selector);
 
         settlement.payInvoice(999);
     }
@@ -254,9 +192,7 @@ contract PaySureTest is Test {
     // PAYEE WALLET ROTATION
     // -------------------------------------------------------
 
-    function testExistingInvoiceKeepsOriginalPayeeAfterWalletRotation()
-        public
-    {
+    function testExistingInvoiceKeepsOriginalPayeeAfterWalletRotation() public {
         uint256 id = _createInvoice();
 
         address newWallet = makeAddr("newMerchantWallet");
@@ -264,33 +200,21 @@ contract PaySureTest is Test {
         // Merchant changes its receiving wallet.
         vm.prank(merchant);
 
-        payees.updatePayeeWallet(
-            businessId,
-            newWallet
-        );
+        payees.updatePayeeWallet(businessId, newWallet);
 
         // Customer pays the previously created invoice.
         vm.startPrank(customer);
 
-        token.approve(
-            address(settlement),
-            INVOICE_AMOUNT
-        );
+        token.approve(address(settlement), INVOICE_AMOUNT);
 
         settlement.payInvoice(id);
 
         vm.stopPrank();
 
         // Existing invoice still pays the original wallet.
-        assertEq(
-            token.balanceOf(merchant),
-            INVOICE_AMOUNT
-        );
+        assertEq(token.balanceOf(merchant), INVOICE_AMOUNT);
 
-        assertEq(
-            token.balanceOf(newWallet),
-            0
-        );
+        assertEq(token.balanceOf(newWallet), 0);
     }
 
     // -------------------------------------------------------
@@ -302,22 +226,14 @@ contract PaySureTest is Test {
 
         vm.prank(stranger);
 
-        vm.expectRevert(
-            InvoiceRegistry.NotSettlementContract.selector
-        );
+        vm.expectRevert(InvoiceRegistry.NotSettlementContract.selector);
 
         invoices.markPaid(id, customer);
     }
 
-    function testSettlementAddressCanOnlyBeConfiguredOnce()
-        public
-    {
-        vm.expectRevert(
-            InvoiceRegistry.SettlementAlreadySet.selector
-        );
+    function testSettlementAddressCanOnlyBeConfiguredOnce() public {
+        vm.expectRevert(InvoiceRegistry.SettlementAlreadySet.selector);
 
-        invoices.setSettlementContract(
-            address(settlement)
-        );
+        invoices.setSettlementContract(address(settlement));
     }
 }
