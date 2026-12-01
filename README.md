@@ -1,342 +1,358 @@
-# PaySure – Decentralized Invoice Payment & Settlement
+# PaySure — Decentralized Invoice Payments
 
-**Invoice. Pay. Verify.**
+PaySure is a decentralized invoice payment application built on the QDay Aevum Testnet. It enables businesses to create invoices and customers to settle payments using blockchain-based transactions.
 
-PaySure is a blockchain-powered invoice payment and settlement platform designed to make business payments more transparent, verifiable, and efficient.
+The project combines Solidity smart contracts, Foundry, React, TypeScript, Vite, ethers.js, and MetaMask to provide an on-chain invoice payment experience.
 
-The platform enables merchants to register their businesses, create on-chain invoices, and receive ERC-20 stablecoin payments directly from customers through smart contracts.
+## Live Application
 
-By leveraging blockchain technology, PaySure provides transparent payment records, verifiable invoice statuses, and atomic payment settlement without requiring a centralized payment processor to maintain the payment ledger.
+**Frontend:**  
+https://syed-ghufran-hassan.github.io/paysure-decentralized-invoice-payments/
 
-## Problem Statement
+**GitHub Repository:**  
+https://github.com/syed-ghufran-hassan/paysure-decentralized-invoice-payments
 
-Traditional invoice payment systems often rely on centralized intermediaries and fragmented payment records.
+**Blockchain Explorer:**  
+https://explorer-test.qday.info/
 
-Merchants and customers may encounter:
+## Project Overview
 
-- Delayed payment confirmation.
-- Limited transparency into payment status.
-- Difficulty independently verifying completed transactions.
-- Dependence on centralized payment infrastructure.
-- Inefficient reconciliation between invoices and payments.
+PaySure aims to provide a transparent and verifiable invoice payment system.
 
-PaySure addresses these challenges by bringing invoice creation, payment processing, and settlement verification on-chain.
+Instead of relying entirely on centralized invoice records, PaySure records invoice creation and payment settlement transactions on the blockchain.
 
-## Solution
-
-PaySure introduces a smart-contract-based payment infrastructure where:
-
-1. Merchants register their business identifiers and receiving wallets.
-2. Registered merchants create invoices with fixed payment amounts.
-3. Customers approve the required ERC-20 token allowance.
-4. Customers pay invoices directly through the settlement contract.
-5. The invoice status is updated atomically with the token transfer.
-6. Anyone can independently verify the resulting invoice status and payment record.
-
-## Core Features
-
-### 1. Merchant Registration
-
-Merchants register a business identifier and associate it with a receiving wallet.
-
-The registry stores:
-
-- Business identifier.
-- Merchant wallet address.
-- Display name hash.
-- Registration status.
-
-Merchants can update their receiving wallet.
-
-### 2. On-Chain Invoice Creation
-
-Only the wallet currently registered for a business can create invoices.
-
-Each invoice contains:
-
-- Unique invoice ID.
-- Business identifier.
-- Payee wallet.
-- Payment amount.
-- Due timestamp.
-- Memo hash.
-- Creation timestamp.
-- Payment status.
-- Payer address.
-- Payment timestamp.
-
-### 3. Stablecoin Payments
-
-Customers pay invoices using an ERC-20 payment token.
-
-The payment process requires the customer to approve the settlement contract before executing the payment.
-
-### 4. Atomic Settlement
-
-PaySure updates invoice status and transfers tokens within the same transaction.
-
-If the token transfer fails, the entire transaction reverts, including the invoice status update.
-
-This prevents an invoice from being marked as paid without a successful token transfer.
-
-### 5. Payment Verification
-
-Invoice information can be independently retrieved from the InvoiceRegistry.
-
-Payment records include the payer address, payment timestamp, invoice amount, and payee address.
-
-## Smart Contract Architecture
-
-The system consists of four primary contracts.
-
-| Contract | Responsibility |
-|---|---|
-| PayeeRegistry | Merchant registration and receiving wallet management |
-| InvoiceRegistry | Invoice creation, storage, and payment status management |
-| PaymentSettlement | Payment validation and ERC-20 settlement |
-| MockTUSD8 | Six-decimal ERC-20 token for development and testing |
-
-## QDay Testnet Deployment
-
-PaySure's core smart contracts have been successfully deployed to **QDay Testnet**.
-
-### Deployed Contract Addresses
-
-| Contract | Address | Deployment Status |
-|---|---|---|
-| PayeeRegistry | `0x65Ef84efde5132148E218929952B9c061A80A88C` | ✅ Deployed |
-| InvoiceRegistry | `0x2D9cfc8265867Ce4edCa8a7FdAF6a271e4D5b621` | ✅ Deployed |
-| PaymentSettlement | `0xE78A3D21f3c4D1357d7b40689866dBe92D434560` | ✅ Deployed |
-
-### Contract Responsibilities
-
-- **PayeeRegistry:** Registers merchants and manages their payment-receiving wallet addresses.
-- **InvoiceRegistry:** Creates invoices, stores invoice details, and tracks payment status.
-- **PaymentSettlement:** Processes invoice payments through ERC-20 token transfers and updates invoice payment status.
-
-### Project Development Status
-
-| Component | Status |
-|---|---|
-| Core Solidity smart contracts | ✅ Completed |
-| Local Anvil deployment | ✅ Completed |
-| Local invoice payment flow | ✅ Tested successfully |
-| QDay Testnet deployment | ✅ Completed |
-| Frontend development | 🚧 In progress |
-| Frontend integration with QDay Testnet | 🚧 In progress |
-| Complete testnet end-to-end verification | ⏳ Pending |
-
-**Note:** The addresses listed above belong to the QDay Testnet deployment. Local Anvil deployment addresses are separate and should only be used for local development and testing.
-
-### Contract Interaction Flow
-
-Merchant:
-
-1. Calls `registerPayee()` on PayeeRegistry.
-2. Calls `createInvoice()` on InvoiceRegistry.
-
-Customer:
-
-1. Calls `approve()` on the ERC-20 token.
-2. Calls `payInvoice()` on PaymentSettlement.
-
-Settlement:
-
-1. Retrieves the invoice.
-2. Validates that it is pending.
-3. Prevents the payee from paying their own invoice.
-4. Calls `markPaid()` on InvoiceRegistry.
-5. Transfers the payment token to the merchant.
-6. Emits the PaymentSettled event.
+Users can connect their MetaMask wallets, interact with deployed smart contracts, and inspect transaction records through the QDay blockchain explorer.
 
 ## Technology Stack
 
 ### Smart Contracts
-
-- Solidity ^0.8.26
+- Solidity
 - Foundry
-- OpenZeppelin Contracts
-- ERC-20
-
-### Blockchain
-
-- Anvil local development network
-- QDay network integration (planned/under development)
+- Forge
+- Cast
+- EVM-compatible smart contracts
 
 ### Frontend
-
-- React
+- React 19
 - TypeScript
 - Vite
-- ethers.js
-- MetaMask
+- ethers.js v6
+- React Router
+- Lucide React
+- CSS
 
-## Repository Structure
+### Blockchain and Wallet
+- QDay Aevum Testnet
+- MetaMask
+- JSON-RPC
+- ERC-20 payment token
+
+### Deployment
+- GitHub
+- GitHub Actions
+- GitHub Pages
+
+## Network Configuration
+
+| Configuration | Value |
+|---|---|
+| Network | QDay Aevum Testnet |
+| Chain ID | 44005 |
+| Chain ID (Hex) | 0xABE5 |
+| RPC URL | https://rpc-test.qday.info |
+| Explorer | https://explorer-test.qday.info |
+| Payment Token | tUSD8 |
+| Token Decimals | 6 |
+
+## Deployed Smart Contracts
+
+The following contracts have been deployed to QDay Aevum Testnet.
+
+| Contract | Address |
+|---|---|
+| PayeeRegistry | `0x65Ef84efde5132148E218929952B9c061A80A88C` |
+| InvoiceRegistry | `0x2D9cfc8265867Ce4edCa8a7fdAF6a271e4D5b621` |
+| PaymentSettlement | `0xE78A3D21f3c4D1357d7b40689866dBe92D434560` |
+| Payment Token (tUSD8) | `0x456569838f1d43009A91ebA4263147Afd7233483` |
+
+All addresses above refer to testnet deployments.
+
+## Application Features
+
+### 1. Wallet Connectivity
+- Connect MetaMask.
+- Detect the connected wallet account.
+- Detect network changes.
+- Switch wallet accounts.
+- Read wallet balances.
+
+### 2. Invoice Management
+- Retrieve invoices recorded on the blockchain.
+- Display invoice identifiers.
+- Display payee addresses.
+- Display invoice amounts.
+- Display due dates.
+- Display invoice statuses.
+- Link invoice transactions to the QDay explorer.
+
+### 3. Payment Settlement
+- Interact with the deployed payment settlement contract.
+- Use the configured ERC-20 payment token.
+- Record successful payment settlement events.
+- Retrieve payment information from blockchain events.
+
+### 4. Blockchain Activity
+- Retrieve invoice creation events.
+- Retrieve payment settlement events.
+- Display transaction hashes.
+- Display block-related activity information.
+
+### 5. Dashboard
+- Display wallet-related information.
+- Display token balances.
+- Provide navigation between application sections.
+
+## Frontend Architecture
+
+The frontend is located in the `frontend/` directory.
 
 ```text
 paysure-decentralized-invoice-payments/
 │
-├── src/
-│   ├── interfaces/
-│   │   ├── IPayeeRegistry.sol
-│   │   └── IInvoiceRegistry.sol
-│   │
-│   ├── PayeeRegistry.sol
-│   ├── InvoiceRegistry.sol
-│   ├── PaymentSettlement.sol
-│   └── MockTUSD8.sol
-│
-├── script/
-│   └── Deploy.s.sol
-│
-├── test/
-│   └── ...
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
 │
 ├── frontend/
-│   └── ...
+│   ├── public/
+│   ├── src/
+│   │   ├── contracts/
+│   │   │   └── addresses.ts
+│   │   │
+│   │   ├── App.tsx
+│   │   ├── index.css
+│   │   └── main.tsx
+│   │
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── tsconfig.json
+│   └── vite.config.ts
 │
-├── broadcast/
+├── src/
+│   └── Solidity smart contracts
+│
+├── script/
+│   └── Deployment scripts
+│
+├── test/
+│   └── Smart contract tests
 │
 ├── foundry.toml
 ├── README.md
-└── .gitignore
+└── BUILD_LOG.md
 ```
 
-## Local Development Setup
+*The exact Solidity directory and file names may vary depending on the current repository structure.*
+
+## Installation and Local Development
 
 ### Prerequisites
 
-- Node.js and npm
-- Foundry
+- Node.js 22
+- npm
 - MetaMask
 - Git
+- Foundry (for smart contract development)
 
-### 1. Clone the repository
+### Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/paysure-decentralized-invoice-payments.git
+git clone https://github.com/syed-ghufran-hassan/paysure-decentralized-invoice-payments.git
 
 cd paysure-decentralized-invoice-payments
 ```
 
-### 2. Install Solidity dependencies
+### Install Frontend Dependencies
+
+```bash
+cd frontend
+
+npm install
+```
+
+### Start Development Server
+
+```bash
+npm run dev
+```
+
+The Vite development server will provide a local URL, usually:
+
+```text
+http://localhost:5173/
+```
+
+### Build for Production
+
+```bash
+npm run build
+```
+
+The production build is generated in:
+
+```text
+frontend/dist/
+```
+
+## Smart Contract Development
+
+The smart contracts use Foundry.
+
+Install dependencies:
 
 ```bash
 forge install
 ```
 
-### 3. Compile contracts
+Compile contracts:
 
 ```bash
 forge build
 ```
 
-### 4. Run tests
+Run tests:
 
 ```bash
-forge test -vvv
+forge test -vv
 ```
 
-### 5. Start Anvil
-
-Open a separate terminal:
+Inspect a deployed contract:
 
 ```bash
-anvil
+cast code CONTRACT_ADDRESS \
+  --rpc-url https://rpc-test.qday.info
 ```
 
-### 6. Deploy contracts
+Read blockchain information:
 
 ```bash
-forge script script/Deploy.s.sol:Deploy \
-  --rpc-url http://127.0.0.1:8545 \
-  --broadcast
+cast block-number \
+  --rpc-url https://rpc-test.qday.info
 ```
 
-The deployment script should configure the settlement contract after deployment.
+## GitHub Pages Deployment
 
-### 7. Configure MetaMask
+The frontend is deployed using GitHub Actions.
 
-Add a custom network:
-
-| Setting | Value |
-|---|---|
-| Network Name | Anvil Local |
-| RPC URL | http://127.0.0.1:8545 |
-| Chain ID | 31337 |
-| Currency Symbol | ETH |
-
-Import an Anvil development account into MetaMask for local testing.
-
-**Security note:** Never use Anvil development private keys on public networks.
-
-## Payment Token
-
-PaySure currently uses MockTUSD8 for local development.
-
-The token uses six decimal places.
-
-For example:
+Workflow location:
 
 ```text
-1 tUSD8  = 1000000 units
-125 tUSD8 = 125000000 units
+.github/workflows/deploy.yml
 ```
 
-MockTUSD8 is a development token and does not represent real-world stablecoin value.
+The workflow performs the following operations:
+
+1. Checks out the GitHub repository.
+2. Configures Node.js.
+3. Configures GitHub Pages.
+4. Installs frontend dependencies.
+5. Builds the React application.
+6. Uploads the production build artifact.
+7. Deploys the artifact to GitHub Pages.
+
+### Deployment Trigger
+
+The deployment workflow runs automatically when changes are pushed to the `main` branch.
+
+It can also be triggered manually using `workflow_dispatch`.
+
+### Vite Configuration
+
+GitHub Pages requires the correct repository base path.
+
+Current production configuration:
+
+```ts
+import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  plugins: [react()],
+  base: '/paysure-decentralized-invoice-payments/',
+})
+```
+
+### Deployment URL
+
+https://syed-ghufran-hassan.github.io/paysure-decentralized-invoice-payments/
+
+## Verified On-Chain Invoice
+
+The frontend successfully retrieved an invoice from the QDay blockchain.
+
+| Field | Value |
+|---|---|
+| Invoice ID | 1 |
+| Payee | `0x4699...dc1a` |
+| Amount | 125.0 tUSD8 |
+| Due Date | No due date |
+| Status | Pending |
+| Transaction Hash | `0x6034076faa1d578e4ce1d865e7546be93947247db6ba428a81dea98b96a98d96` |
+
+This confirms that the frontend can retrieve invoice creation events and read invoice state from the deployed InvoiceRegistry contract.
+
+## Blockchain Data Retrieval
+
+The frontend uses ethers.js with a JSON-RPC provider to retrieve blockchain information.
+
+The invoice and payment history is obtained through contract events.
+
+The application starts scanning from the contract deployment block rather than block zero to avoid unnecessary historical requests.
+
+The QDay RPC enforces a maximum log-query range of 1,000 blocks per request. Therefore, the frontend retrieves events in manageable batches.
 
 ## Security Considerations
 
-PaySure incorporates several security mechanisms:
+- Never expose private keys or seed phrases in frontend code.
+- Never commit `.env` files containing secrets.
+- Wallet signing should be performed through MetaMask.
+- Contract addresses and public RPC endpoints are not private credentials.
+- The application currently operates on a testnet and should not be considered production-ready.
+- Smart contracts should undergo appropriate security reviews before mainnet deployment.
 
-- OpenZeppelin SafeERC20 for token transfers.
-- ReentrancyGuard for payment execution.
-- Restricted invoice payment status updates.
-- Merchant authorization for invoice creation.
-- One-time settlement contract configuration.
-- Zero-address and zero-amount validation.
-- Atomic invoice updates and token transfers.
-
-Additional testing should cover unauthorized access, insufficient balances, missing allowances, duplicate payments, and other adversarial scenarios.
-
-## Current Development Status
+## Current Project Status
 
 | Component | Status |
 |---|---|
-| PayeeRegistry | Implemented |
-| InvoiceRegistry | Implemented |
-| PaymentSettlement | Implemented |
-| MockTUSD8 | Implemented |
-| Local contract deployment | Completed |
-| Merchant registration | Verified |
-| Invoice creation | Verified |
-| ERC-20 approval | Verified |
-| Invoice settlement | Verified |
-| Merchant token receipt | Verified |
-| React frontend | In development |
-| MetaMask integration | Planned |
-| QDay testnet deployment | In progress |
+| Solidity contracts | Deployed |
+| QDay Aevum integration | Completed |
+| Contract address configuration | Completed |
+| React frontend | Implemented |
+| MetaMask integration | Implemented |
+| Invoice blockchain retrieval | Verified |
+| Invoice listing interface | Verified |
+| GitHub Actions workflow | Deployed successfully |
+| GitHub Pages hosting | Live |
+| Payment history | Implemented; further verification needed |
+| Activity history | Implemented; further verification needed |
+| Full end-to-end payment testing | Further verification needed |
 
-## Roadmap
+## Future Improvements
 
-- [x] Implement merchant registration.
-- [x] Implement invoice creation.
-- [x] Implement ERC-20 payment settlement.
-- [x] Implement invoice status verification.
-- [x] Complete local end-to-end payment verification.
-- [ ] Build React merchant dashboard.
-- [ ] Integrate MetaMask.
-- [ ] Build customer invoice payment interface.
-- [ ] Implement transaction history.
-- [ ] Complete negative and security testing.
-- [ ] Deploy and verify contracts on QDay testnet.
-
-## Disclaimer
-
-PaySure is an experimental blockchain payment application.
-
-The current implementation uses a mock ERC-20 token for development and testing. It is not audited and should not be used to process real funds.
+- Complete end-to-end invoice payment testing.
+- Verify payment history and activity history against on-chain transactions.
+- Improve invoice filtering and searching.
+- Add pagination for large invoice histories.
+- Improve transaction status notifications.
+- Add more comprehensive smart contract tests.
+- Perform a smart contract security audit.
+- Prepare for production deployment after testnet validation.
 
 ## License
 
-MIT License.
+Add the project's selected license here.
+
+---
+
+**PaySure — Decentralized Invoice Payments**  
+Built with Solidity, Foundry, React, ethers.js, and QDay Aevum Testnet.
